@@ -65,7 +65,7 @@ spurlos merkt sich, wenn ein Skript beim Laden fragt, ob es Benachrichtigungen s
 
 ## Suchmaschinen
 
-Steht `noindex` oder `none` im Header `X-Robots-Tag` (auch für einen einzelnen Crawler, `googlebot: noindex`) oder in `<meta name="robots">` oder `<meta name="googlebot">`, ist das gelb: Suchmaschinen nehmen die Seite dann nicht auf. Antwortet die Seite mit einem Fehler, etwa `404`, bleibt es grün, denn dort ist `noindex` üblich. Auf einer Staging-Seite ist das gewollt, auf einer öffentlichen oft ein Überbleibsel aus der Zeit vor dem Livegang. Die `robots.txt` liest spurlos nicht, denn danach fragt kein Besucher.
+Steht `noindex` oder `none` im Header `X-Robots-Tag` (auch für einen einzelnen Crawler, `googlebot: noindex`) oder in `<meta name="robots">` oder `<meta name="googlebot">`, ist das gelb: Suchmaschinen nehmen die Seite dann nicht auf. Auf einer Staging-Seite ist das gewollt, auf einer öffentlichen oft ein Überbleibsel aus der Zeit vor dem Livegang. Antwortet die Seite mit einem Fehler, etwa `404`, ist es grün, denn dort ist `noindex` üblich. Die `robots.txt` liest spurlos nicht, denn danach fragt kein Besucher.
 
 ## Mobil
 

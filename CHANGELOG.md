@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The MCP tool `scan` describes itself more briefly, with its checks in groups, and now says what it cannot do: tell what loads after accepting or refusing, or log in.
+- With `--mobile`, the picture of the page in the HTML and PDF report is about the size of a phone. Before, it filled the width and ran over two pages of the PDF.
 
 ## 0.10.0 – 2026-12-27
 

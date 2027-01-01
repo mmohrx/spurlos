@@ -676,6 +676,8 @@ summary.head::after { content: "▸"; margin-left: auto; color: var(--dim) } det
 ul { margin: 0; padding: 0 14px 4px 40px; list-style: none }
 .new { margin-right: 6px; padding: 0 5px; border-radius: 4px; background: #0b6bcb; color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase }
 .shot { margin: 24px 0 0 } .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px }
+/* a phone's picture is tall: about its real size, so that it fits on one page of the PDF */
+.shot.phone img { max-width: 360px }
 .shot figcaption { margin-top: 6px; color: var(--dim); font-size: 13px }
 .overview { margin: 0 0 28px; padding: 12px 14px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card) }
 .overview p { margin: 0 0 4px; overflow-wrap: anywhere } .overview ul { padding-left: 18px } .overview a { color: inherit }
@@ -756,7 +758,7 @@ export function htmlReports(reports: Report[], lang: Lang, options: Omit<HtmlOpt
       ...gpcLines(t, gpc, results, now),
     ]
     const shot = scan.screenshot && BASE64.test(scan.screenshot)
-      ? `<figure class="shot"><img src="data:image/jpeg;base64,${scan.screenshot}" alt="${escape(t.shotAlt)}"><figcaption>${escape(t.shotCaption)}</figcaption></figure>\n`
+      ? `<figure class="shot${scan.mobile ? ' phone' : ''}"><img src="data:image/jpeg;base64,${scan.screenshot}" alt="${escape(t.shotAlt)}"><figcaption>${escape(t.shotCaption)}</figcaption></figure>\n`
       : ''
     return `<section class="report"${summaries.length ? ` id="page-${at + 1}"` : ''}>
 <header>

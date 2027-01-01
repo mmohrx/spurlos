@@ -97,6 +97,9 @@ test('the screenshot goes into the HTML report, not into the JSON', () => {
   expect(JSON.parse(json(s, [third()], 'de')).scan.screenshot).toBeUndefined()
   // anything but base64 stays out
   expect(html(page('https://shop.example/', { screenshot: '"><script>' }), [third()], 'de')).not.toContain('<img')
+  // a phone's is tall and gets its own, smaller width
+  expect(html(s, [third()], 'de')).toContain('<figure class="shot">')
+  expect(html({ ...s, mobile: true }, [third()], 'de')).toContain('<figure class="shot phone">')
 })
 
 test('several pages: one HTML page with a section each, a JSON list', () => {

@@ -106,7 +106,7 @@
       {
         "name": "_ga",
         "domain": "shop.example",
-        "expires": 1832946512.55236,
+        "expires": 1833385859.697149,
         "secure": false,
         "httpOnly": false,
         "sameSite": "Lax"
@@ -114,7 +114,7 @@
       {
         "name": "prefs",
         "domain": "shop.example",
-        "expires": 1832946512.5524,
+        "expires": 1833385859.697185,
         "secure": true,
         "httpOnly": false,
         "sameSite": "None"
@@ -122,7 +122,7 @@
       {
         "name": "_fbp",
         "domain": "shop.example",
-        "expires": 1806162513.16845,
+        "expires": 1806601860.314998,
         "secure": true,
         "httpOnly": false,
         "sameSite": "Lax",
@@ -453,7 +453,7 @@
         {
           "name": "_ga",
           "domain": "shop.example",
-          "expires": 1832946512.55236,
+          "expires": 1833385859.697149,
           "secure": false,
           "httpOnly": false,
           "sameSite": "Lax",
@@ -480,7 +480,7 @@
         {
           "name": "prefs",
           "domain": "shop.example",
-          "expires": 1832946512.5524,
+          "expires": 1833385859.697185,
           "secure": true,
           "httpOnly": false,
           "sameSite": "None",
@@ -491,7 +491,7 @@
         {
           "name": "_fbp",
           "domain": "shop.example",
-          "expires": 1806162513.16845,
+          "expires": 1806601860.314998,
           "secure": true,
           "httpOnly": false,
           "sameSite": "Lax",

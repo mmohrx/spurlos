@@ -285,14 +285,16 @@ test('the times under a second in ms, above in s; none for a scan of an older sp
   expect(at()).not.toContain('geladen nach')
 })
 
-test('an error page and one that did not finish are boxes above the verdict, and noindex is no advice there', () => {
+test('an error page and one that did not finish are boxes above the verdict, and noindex is usual there', () => {
   const noindex = [{ check: 'indexing', level: 'yellow', noindex: [{ source: 'meta', value: 'noindex' }] }] as Result[]
+  const usual = [{ ...noindex[0], level: 'green' }] as Result[]
   const scan = { url: 'https://shop.example/', finalUrl: 'https://shop.example/', settled: true } as Scan
   for (const s of [{ ...scan, status: 404 }, { ...scan, incomplete: true }] as Scan[]) expect(html(s, noindex, 'de')).toMatch(/<p class="alert">Achtung: .*<\/p>\n<p class="summary">/)
   expect(html(scan, noindex, 'de')).not.toContain('<p class="alert">')
   expect(html(scan, noindex, 'de')).toContain('noindex entfernen')
-  expect(html({ ...scan, status: 404 }, noindex, 'de')).not.toContain('noindex entfernen')
-  expect(text({ ...scan, status: 404 }, noindex, 'de')).not.toContain('noindex entfernen')
+  const error = html({ ...scan, status: 404 }, usual, 'de')
+  expect(error).not.toContain('noindex entfernen')
+  expect(error).toContain('Auf einer Fehlerseite ist noindex üblich.')
 })
 
 test('the HTML report names phone and GPC without the command line, the text with it', () => {

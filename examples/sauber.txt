@@ -23,7 +23,7 @@ spurlos 0.10.0  https://shop.example/
   ├─ 🟢 Legal notice (Impressum): “Impressum” → https://shop.example/impressum – reachable
   └─ 🟢 Privacy policy: “Datenschutz” → https://shop.example/datenschutz – reachable
 
-🟢 Services in privacy policy       no known third-party services loaded
+🟢 Services in privacy policy       no known services to look for
 
 🟢 HTTPS                            fine
   └─ 🟢 http:// redirects to https://.

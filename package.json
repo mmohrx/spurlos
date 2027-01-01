@@ -11,6 +11,11 @@
     "website-checker",
     "security-headers",
     "third-party",
+    "tracking",
+    "consent",
+    "cookie-banner",
+    "mcp",
+    "github-action",
     "playwright",
     "cli"
   ],

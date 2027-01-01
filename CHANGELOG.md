@@ -7,7 +7,7 @@
 - HTML and PDF: when the checked page is an error page or did not finish loading, a yellow box right above the verdict says so. Before, it was a small grey line.
 - On an error page, `noindex` is now green instead of yellow, as it is usual there, and the report no longer advises removing it.
 - The check “Privacy policy text” is now “Services in privacy policy”, and says “no known services to look for” when there are none. Next to a missing privacy policy, the old words read as if it were fine. The name in `--json` stays `policy`.
-- When security headers are missing, the report says what they are and who can set them up.
+- When security headers are missing or the CSP has gaps, the report says what security headers are and who can set them up.
 - The accessibility check says “basics in order, nothing more is checked”, so that the one line in the PDF does not promise more.
 - HTML and PDF name the phone and GPC visits without the command line option.
 - The red, yellow and green text of the light HTML report and PDF is darker: at least 4.5:1 on its background.

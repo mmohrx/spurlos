@@ -81,7 +81,8 @@ export function steps(results: Result[]): Step[] {
   add(unsafe > 0 && { what: 'cookies', level: 'yellow', count: unsafe })
   const headers = [...(get('headers')?.missing ?? []), ...(https?.https && !https.hsts ? ['Strict-Transport-Security'] : [])]
   add(headers.length > 0 && { what: 'headers', level: 'yellow', names: headers })
-  add((get('indexing')?.noindex.length ?? 0) > 0 && { what: 'noindex', level: 'yellow' })
+  const indexing = get('indexing')
+  add(indexing && { what: 'noindex', level: indexing.level })
   add((get('mobile')?.problems.length ?? 0) > 0 && { what: 'mobile', level: 'yellow' })
   const basics = get('accessibility')?.problems.length ?? 0
   add(basics > 0 && { what: 'accessibility', level: 'yellow', count: basics })

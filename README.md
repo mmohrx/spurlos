@@ -112,13 +112,13 @@ spurlos itself does not phone home: no telemetry, no statistics. It requests onl
 | Fingerprinting | no script reads out canvas, graphics card, audio or the IP address via WebRTC | a script of the site itself, a captcha or a server that seems to belong to the site reads them out | a script of another domain reads them out |
 | Browser access | no script asks for permissions, or only a service worker | a script asks for notifications or push on load; a script of the site itself (or of a server that seems to belong to it) for location, camera or microphone | a script of another domain asks for location, camera or microphone |
 | Legal notice and privacy policy | both linked and reachable | a page turns spurlos away (`401`, `403`, `429`) or does not answer before the timeout, often a bot check | a link is missing or the page answers with another error, such as `404`; a PDF counts as reachable |
-| Services in privacy policy | names every known third-party service that loads before the first click; none loads; or it could not be read as text | a service is not in the text, neither by its name nor by a known other name | – |
+| Services in privacy policy | the text names every known third-party service that loads before the first click; none loads; or the policy could not be read as text | a service is not in the text, neither by its name nor by a known other name | – |
 | HTTPS | https, http redirects, HSTS, certificate valid for 14 days or more | no HSTS (or `max-age=0`), nothing or only an error answers on http (4xx, 5xx, often a bot check), certificate valid for less than 14 days | no https, http without redirect, certificate valid for less than 7 days or expired |
 | Security headers | all set | one or more missing; the CSP lets scripts through | – |
 | Embedded files | nothing to note | a script or stylesheet from a third-party server without `integrity`; an image, video or audio over http on an https page | a script, stylesheet or iframe over http on an https page |
 | Forms | none, or all send encrypted to the site itself | one sends to a third-party server | one sends unencrypted over http |
 | Software details | nothing, or only the software's name | a version number in `Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-Version`, `X-Generator` or `<meta name="generator">` | – |
-| Search engines | no `noindex` | `noindex` or `none` in `X-Robots-Tag` or `<meta name="robots">` (also `googlebot`) | – |
+| Search engines | no `noindex`, or the checked page is an error page | `noindex` or `none` in `X-Robots-Tag` or `<meta name="robots">` (also `googlebot`) | – |
 | Mobile | viewport with `width=device-width`, the page fits the window | no viewport with `width=device-width`; the page is wider than the window, visitors have to scroll sideways (for phones with `--mobile`) | – |
 | Accessibility | `lang` set, images with `alt`, form fields labelled, zooming allowed | one of these basics is missing | – |
 

@@ -23,7 +23,7 @@ beim Aufruf 2 Anfragen, 1 kB; keine an andere Domains
   ├─ 🟢 Impressum: „Impressum“ → https://shop.example/impressum – erreichbar
   └─ 🟢 Datenschutzerklärung: „Datenschutz“ → https://shop.example/datenschutz – erreichbar
 
-🟢 Dienste im Datenschutztext  keine bekannten fremden Dienste geladen
+🟢 Dienste im Datenschutztext  keine bekannten Dienste zum Abgleichen
 
 🟢 HTTPS                       in Ordnung
   └─ 🟢 http:// leitet auf https:// weiter.

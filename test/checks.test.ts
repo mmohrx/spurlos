@@ -912,6 +912,12 @@ describe('indexing', () => {
     expect(indexing({ ...base, metaRobots: 'none' }).level).toBe('yellow')
   })
 
+  test('on an error page noindex is usual: green', () => {
+    const r = indexing({ ...base, status: 404, metaRobots: 'noindex' })
+    expect(r).toEqual({ check: 'indexing', level: 'green', noindex: [{ source: 'meta', value: 'noindex' }] })
+    expect(findings(r)).toEqual([{ key: 'indexing meta', level: 'green' }])
+  })
+
   test('index, nofollow and other rules are green', () => {
     expect(indexing({ ...base, headers: { 'x-robots-tag': 'noarchive, max-snippet:-1' }, metaRobots: 'index, nofollow' })).toEqual({ check: 'indexing', level: 'green', noindex: [] })
     expect(indexing(base).level).toBe('green')

@@ -65,7 +65,7 @@ spurlos notes when a script, while the page loads, asks whether it may send noti
 
 ## Search engines
 
-A `noindex` or `none` in the `X-Robots-Tag` header (also for a single crawler, `googlebot: noindex`) or in `<meta name="robots">` or `<meta name="googlebot">` is yellow: search engines then leave the page out. On a staging site that is intended, on a public one often a leftover from before it went live. spurlos does not read `robots.txt`, as no visitor asks for it.
+A `noindex` or `none` in the `X-Robots-Tag` header (also for a single crawler, `googlebot: noindex`) or in `<meta name="robots">` or `<meta name="googlebot">` is yellow: search engines then leave the page out. If the page answers with an error such as `404`, it stays green, as `noindex` is usual there. On a staging site that is intended, on a public one often a leftover from before it went live. spurlos does not read `robots.txt`, as no visitor asks for it.
 
 ## Mobile
 

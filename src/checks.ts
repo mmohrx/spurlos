@@ -770,14 +770,14 @@ const NOINDEX = /(^|[\s,:])(noindex|none)(?=$|[\s,;])/i
 
 /**
  * Whether search engines may take the page in: a noindex in the X-Robots-Tag header or in <meta name="robots"> (or
- * googlebot) is yellow. Wanted on a staging site, an oversight on a public one, often left over from before it went live.
+ * googlebot) is yellow. Wanted on a staging site, an oversight on a public one, often left over from before it went live. An error page is meant to have it: green.
  */
 export function indexing(scan: Scan): Result {
   const noindex: Noindex[] = [
     ...(NOINDEX.test(scan.headers['x-robots-tag'] ?? '') ? [{ source: 'header' as const, value: scan.headers['x-robots-tag'] ?? '' }] : []),
     ...(NOINDEX.test(scan.metaRobots ?? '') ? [{ source: 'meta' as const, value: scan.metaRobots ?? '' }] : []),
   ]
-  return { check: 'indexing', level: noindex.length ? 'yellow' : 'green', noindex }
+  return { check: 'indexing', level: noindex.length && !scan.status ? 'yellow' : 'green', noindex }
 }
 
 /**
@@ -1146,7 +1146,7 @@ function unnumbered(r: Result): Finding[] {
     case 'disclosure':
       return list(r.findings).map(d => ({ key: key.disclosure(d), level: disclosureLevel(d) }))
     case 'indexing':
-      return list(r.noindex).map(n => ({ key: key.noindex(n), level: 'yellow' as const }))
+      return list(r.noindex).map(n => ({ key: key.noindex(n), level: r.level }))
     default:
       return []
   }

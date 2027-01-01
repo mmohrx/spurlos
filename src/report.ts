@@ -126,9 +126,8 @@ function stepText(t: Messages, lang: Lang, s: Step): string {
 }
 
 /** What to do first, and how much more there is. None on a subpage of --pages: most of it is what the page before says. */
-function todo(t: Messages, lang: Lang, { scan, results, subpage }: Pick<Report, 'scan' | 'results' | 'subpage'>): { lines: { level: Level; text: string }[]; more: number } {
-  // an error page is meant to stay out of search engines
-  const all = subpage ? [] : steps(results).filter(s => !(scan.status && s.what === 'noindex'))
+function todo(t: Messages, lang: Lang, { results, subpage }: Pick<Report, 'results' | 'subpage'>): { lines: { level: Level; text: string }[]; more: number } {
+  const all = subpage ? [] : steps(results)
   return { lines: all.slice(0, STEPS).map(s => ({ level: s.level, text: stepText(t, lang, s) })), more: Math.max(0, all.length - STEPS) }
 }
 
@@ -370,8 +369,8 @@ function unkeyed(t: Messages, r: Result, now: number): Section {
       if (!r.noindex.length) return { value: t.indexingOk, items: [], notes: [t.indexingNone] }
       return {
         value: t.indexingNo,
-        items: r.noindex.map(n => item(key.noindex(n), 'yellow', n.source === 'header' ? `Header X-Robots-Tag: ${n.value}` : `<meta name="robots">: ${n.value}`)),
-        notes: [t.indexingWhy],
+        items: r.noindex.map(n => item(key.noindex(n), r.level, n.source === 'header' ? `Header X-Robots-Tag: ${n.value}` : `<meta name="robots">: ${n.value}`)),
+        notes: [r.level === 'green' ? t.indexingError : t.indexingWhy],
       }
 
     case 'forms': {
@@ -567,7 +566,7 @@ export function text(scan: Scan, results: Result[], lang: Lang, options: TextOpt
     return [head, ...tree, ...notes]
   }
 
-  const { lines, more } = todo(t, lang, { scan, results, ...(subpage ? { subpage } : {}) })
+  const { lines, more } = todo(t, lang, { results, ...(subpage ? { subpage } : {}) })
   const first = lines.length
     ? [
         style('bold', t.stepsTitle),
@@ -743,7 +742,7 @@ export function htmlReports(reports: Report[], lang: Lang, options: Omit<HtmlOpt
       const notes = s.notes.map(n => `<p class="note">${escape(n)}</p>`).join('')
       return `<details class="check ${r.level}"${r.level === 'green' ? '' : ' open'}><summary class="head">${head}</summary>${list}${notes}</details>`
     }
-    const { lines, more } = todo(t, lang, { scan, results, ...(subpage ? { subpage } : {}) })
+    const { lines, more } = todo(t, lang, { results, ...(subpage ? { subpage } : {}) })
     const sorted = sections(t, results, now)
     const meta = [
       ...(scan.finalUrl !== scan.url ? [t.openedAs(scan.url)] : []),

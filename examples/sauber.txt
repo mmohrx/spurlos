@@ -23,7 +23,7 @@ spurlos 0.10.0  https://shop.example/
   ├─ 🟢 Legal notice (Impressum): “Impressum” → https://shop.example/impressum – reachable
   └─ 🟢 Privacy policy: “Datenschutz” → https://shop.example/datenschutz – reachable
 
-🟢 Privacy policy text              no third-party services to name
+🟢 Services in privacy policy       no known third-party services loaded
 
 🟢 HTTPS                            fine
   └─ 🟢 http:// redirects to https://.
@@ -41,10 +41,10 @@ spurlos 0.10.0  https://shop.example/
   → Neither X-Robots-Tag nor <meta name="robots"> says noindex.
 
 🟢 Mobile                           in order
-  → For phones, spurlos checks this with --mobile; some sites also load other
-    trackers and cookie banners there.
+  → For phones, spurlos checks this with the option for smartphones (--mobile);
+    some sites also load other trackers and cookie banners there.
 
-🟢 Accessibility                    basics in order
+🟢 Accessibility                    basics in order, nothing more is checked
   └─ 🟢 Accessibility statement: “Barrierefreiheit” → https://shop.example/barrierefreiheit
      → These are only basics that can be checked without a click. They do not
        say whether the site is accessible; that takes tools such as axe and

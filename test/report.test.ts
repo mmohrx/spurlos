@@ -133,7 +133,7 @@ test('the same form twice is one line with its count', () => {
   const report = text(scan, results, 'de', { verbose: true })
   expect(report.match(/GET https:\/\/www\.firma\.de\/suche/g)).toHaveLength(1)
   expect(report).toContain('GET https://www.firma.de/suche – sendet verschlüsselt an die eigene Seite (2×)')
-  expect(report).toContain('Formulare                  3')
+  expect(report).toContain('Formulare                   3')
 })
 
 test('a legal page that turns spurlos away says it could not be checked', () => {
@@ -283,4 +283,33 @@ test('the times under a second in ms, above in s; none for a scan of an older sp
   expect(at({ firstPaint: 420, load: 900, idle: 2140 })).toContain('erster Inhalt nach 420 ms, alles geladen nach 2,1 s')
   expect(text({ url: 'https://a.example/', finalUrl: 'https://a.example/', settled: true, requests: [], timing: { load: 1200, idle: 1500 } } as unknown as Scan, [], 'en')).toContain('everything loaded after 1.5 s')
   expect(at()).not.toContain('geladen nach')
+})
+
+test('an error page and one that did not finish are boxes above the verdict, and noindex is no advice there', () => {
+  const noindex = [{ check: 'indexing', level: 'yellow', noindex: [{ source: 'meta', value: 'noindex' }] }] as Result[]
+  const scan = { url: 'https://shop.example/', finalUrl: 'https://shop.example/', settled: true } as Scan
+  for (const s of [{ ...scan, status: 404 }, { ...scan, incomplete: true }] as Scan[]) expect(html(s, noindex, 'de')).toMatch(/<p class="alert">Achtung: .*<\/p>\n<p class="summary">/)
+  expect(html(scan, noindex, 'de')).not.toContain('<p class="alert">')
+  expect(html(scan, noindex, 'de')).toContain('noindex entfernen')
+  expect(html({ ...scan, status: 404 }, noindex, 'de')).not.toContain('noindex entfernen')
+  expect(text({ ...scan, status: 404 }, noindex, 'de')).not.toContain('noindex entfernen')
+})
+
+test('the HTML report names phone and GPC without the command line, the text with it', () => {
+  const s = { url: 'https://shop.example/', finalUrl: 'https://shop.example/', settled: true, mobile: true, gpc: true } as Scan
+  for (const lang of ['de', 'en'] as const) {
+    expect(html(s, [], lang)).not.toMatch(/--mobile|--gpc/)
+    expect(text(s, [], lang)).toMatch(/--mobile[^]*--gpc/)
+  }
+})
+
+test('the colors of the light report are readable on its cards', () => {
+  const page = html({ url: 'https://shop.example/', finalUrl: 'https://shop.example/', settled: true } as Scan, [], 'de')
+  const light = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)) as [number, number, number]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  // the first of each name is the light scheme's
+  const color = (name: string) => light(new RegExp(`--${name}: (#[0-9a-f]{6})`).exec(page)![1]!)
+  for (const name of ['red', 'yellow', 'green', 'dim']) expect((color('card') + 0.05) / (color(name) + 0.05), name).toBeGreaterThanOrEqual(4.5)
 })

@@ -126,8 +126,9 @@ function stepText(t: Messages, lang: Lang, s: Step): string {
 }
 
 /** What to do first, and how much more there is. None on a subpage of --pages: most of it is what the page before says. */
-function todo(t: Messages, lang: Lang, { results, subpage }: Pick<Report, 'results' | 'subpage'>): { lines: { level: Level; text: string }[]; more: number } {
-  const all = subpage ? [] : steps(results)
+function todo(t: Messages, lang: Lang, { scan, results, subpage }: Pick<Report, 'scan' | 'results' | 'subpage'>): { lines: { level: Level; text: string }[]; more: number } {
+  // an error page is meant to stay out of search engines
+  const all = subpage ? [] : steps(results).filter(s => !(scan.status && s.what === 'noindex'))
   return { lines: all.slice(0, STEPS).map(s => ({ level: s.level, text: stepText(t, lang, s) })), more: Math.max(0, all.length - STEPS) }
 }
 
@@ -282,7 +283,7 @@ function unkeyed(t: Messages, r: Result, now: number): Section {
         ...r.weak.map(w => item(key.csp(w), 'yellow', t.cspWeak(w))),
       ]
       if (!items.length) return { value: t.headersOk, items: [], notes: [] }
-      return { value: r.missing.length ? t.headersMissing(r.missing.length, r.checked) : t.cspWeakValue, items, notes: r.weak.length ? [t.cspWeakNote] : [] }
+      return { value: r.missing.length ? t.headersMissing(r.missing.length, r.checked) : t.cspWeakValue, items, notes: [t.headersWhat, ...(r.weak.length ? [t.cspWeakNote] : [])] }
     }
 
     case 'resources': {
@@ -566,7 +567,7 @@ export function text(scan: Scan, results: Result[], lang: Lang, options: TextOpt
     return [head, ...tree, ...notes]
   }
 
-  const { lines, more } = todo(t, lang, { results, ...(subpage ? { subpage } : {}) })
+  const { lines, more } = todo(t, lang, { scan, results, ...(subpage ? { subpage } : {}) })
   const first = lines.length
     ? [
         style('bold', t.stepsTitle),
@@ -650,7 +651,7 @@ const escape = (s: string) =>
 
 const CSS = `
 :root { color-scheme: light dark; --bg: #fff; --fg: #1e1f24; --dim: #6b6d78; --line: #e4e4e8; --card: #f7f7f9;
-  --red: #d93036; --yellow: #b58a00; --green: #218358; --red-bg: #e5484d; --yellow-bg: #f2c94c; --green-bg: #30a46c }
+  --red: #cf2a30; --yellow: #8a6a00; --green: #1d7a50; --red-bg: #d93036; --yellow-bg: #f2c94c; --green-bg: #30a46c }
 @media (prefers-color-scheme: dark) { :root { --bg: #1e1f24; --fg: #e6e6ea; --dim: #8b8d98; --line: #33343b; --card: #26272d;
   --red: #ff6b6b; --yellow: #f2c94c; --green: #4cd17a } }
 * { box-sizing: border-box }
@@ -662,6 +663,7 @@ main { max-width: 820px; margin: 0 auto; padding: 32px 20px 48px }
 @media (prefers-color-scheme: dark) { .logo.light { display: none } .logo.dark { display: block } }
 h1 { margin: 0 0 4px; font-size: 22px; overflow-wrap: anywhere }
 .meta { margin: 0; color: var(--dim); font-size: 13px; overflow-wrap: anywhere }
+.alert { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--yellow-bg); color: #1e1f24; font-weight: 600 }
 .summary { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px }
 .badge { padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; text-transform: uppercase; color: #1e1f24 }
 .badge.red { background: var(--red-bg); color: #fff } .badge.yellow { background: var(--yellow-bg) } .badge.green { background: var(--green-bg) }
@@ -741,14 +743,12 @@ export function htmlReports(reports: Report[], lang: Lang, options: Omit<HtmlOpt
       const notes = s.notes.map(n => `<p class="note">${escape(n)}</p>`).join('')
       return `<details class="check ${r.level}"${r.level === 'green' ? '' : ' open'}><summary class="head">${head}</summary>${list}${notes}</details>`
     }
-    const { lines, more } = todo(t, lang, { results, ...(subpage ? { subpage } : {}) })
+    const { lines, more } = todo(t, lang, { scan, results, ...(subpage ? { subpage } : {}) })
     const sorted = sections(t, results, now)
     const meta = [
       ...(scan.finalUrl !== scan.url ? [t.openedAs(scan.url)] : []),
-      ...(scan.status ? [t.errorPage(scan.status)] : []),
-      ...(scan.incomplete ? [t.incomplete] : []),
-      ...(scan.mobile ? [t.asPhone] : []),
-      ...(scan.gpc ? [t.withGpc] : []),
+      // without the option's name: who gets the report may not know the command line
+      ...[...(scan.mobile ? [t.asPhone] : []), ...(scan.gpc ? [t.withGpc] : [])].map(l => l.replace(/ \(--[\w-]+\)$/, '')),
       t.checkedAt(date),
       loadLine(t, lang, scan),
       ...[timingLine(t, lang, scan)].filter(l => l !== undefined),
@@ -757,6 +757,8 @@ export function htmlReports(reports: Report[], lang: Lang, options: Omit<HtmlOpt
       ...subpageLines(t, subpage, results, now),
       ...gpcLines(t, gpc, results, now),
     ]
+    // next to the verdict, which they limit: green here does not mean what it seems to
+    const alerts = [...(scan.status ? [t.errorPage(scan.status)] : []), ...(scan.incomplete ? [t.incomplete] : [])]
     const shot = scan.screenshot && BASE64.test(scan.screenshot)
       ? `<figure class="shot${scan.mobile ? ' phone' : ''}"><img src="data:image/jpeg;base64,${scan.screenshot}" alt="${escape(t.shotAlt)}"><figcaption>${escape(t.shotCaption)}</figcaption></figure>\n`
       : ''
@@ -768,7 +770,7 @@ export function htmlReports(reports: Report[], lang: Lang, options: Omit<HtmlOpt
 ${meta.map(m => `<p class="meta">${escape(m)}</p>`).join('\n')}
 </div>
 ${first ? `<p class="brand">${logo('light')}${logo('dark')}${escape(VERSION)}</p>\n` : ''}</div>
-<p class="summary">${counts.map(([l, n]) => `<span class="badge ${l}">${escape(t.summary[l](n))}</span>`).join(' ')}</p>
+${alerts.map(a => `<p class="alert">${escape(a)}</p>\n`).join('')}<p class="summary">${counts.map(([l, n]) => `<span class="badge ${l}">${escape(t.summary[l](n))}</span>`).join(' ')}</p>
 </header>
 ${lines.length ? `<div class="steps">
 <p class="title">${escape(t.stepsTitle)}</p>

@@ -11,7 +11,7 @@ Was du tun kannst
   5. Den Link reparieren: Impressum
      12 weitere Punkte stehen unten bei den Prüfungen.
 
-🔴 Fremde Server              9
+🔴 Fremde Server               9
   ├─ 🟡 app.usercentrics.eu – Usercentrics (1 Anfrage)
   ├─ 🔴 cdn.jsdelivr.net – jsDelivr (1 Anfrage)
   ├─ 🔴 cdn.unbekannt.example – 1 Anfrage
@@ -54,7 +54,7 @@ Was du tun kannst
        Zustimmung startet. Ganz ohne Anfrage an seinen Anbieter geht es nur,
        wenn er selbst erst nach der Zustimmung lädt.
 
-🔴 Cookies und Speicher       4 Cookies, 1 Eintrag im Browser-Speicher
+🔴 Cookies und Speicher        4 Cookies, 1 Eintrag im Browser-Speicher
   ├─ 🟡 Cookie session (shop.example) – eigen, unbekannt, bis Sitzungsende, ohne Secure
   ├─ 🔴 Cookie _ga (shop.example) – eigen, Google Analytics, 400 Tage (länger als 13 Monate), ohne Secure
   ├─ 🟡 Cookie prefs (shop.example) – eigen, unbekannt, 400 Tage (länger als 13 Monate), SameSite=None
@@ -74,22 +74,22 @@ Was du tun kannst
        dahin zurück; jeder echte Besucher löst sie aus, lange bevor er im
        Cookie-Banner etwas wählt.
 
-🔴 Fingerprinting             3
+🔴 Fingerprinting              3
   ├─ 🔴 https://fp.unbekannt.example/fp.js – liest ein Canvas mit Text aus, fremd
   ├─ 🔴 https://fp.unbekannt.example/fp.js – liest die Grafikkarte über WebGL aus, fremd
   └─ 🔴 https://fp.unbekannt.example/fp.js – rechnet Audio im OfflineAudioContext, fremd
      → Aus solchen Werten lässt sich ein Merkmal bilden, das den Browser auch
        ohne Cookie wiedererkennt, noch bevor jemand etwas anklickt.
 
-🔴 Impressum und Datenschutz  nicht vollständig
+🔴 Impressum und Datenschutz   nicht vollständig
   ├─ 🔴 Impressum: „Impressum“ → https://shop.example/rechtliches – antwortet mit Status 404
   └─ 🔴 Datenschutzerklärung: kein Link auf der Seite gefunden
 
-🔴 HTTPS                      mit Mängeln
+🔴 HTTPS                       mit Mängeln
   ├─ 🔴 http:// liefert die Seite ohne Weiterleitung auf https:// aus.
   └─ 🟡 Kein HSTS-Header (Strict-Transport-Security): Browser merken sich nicht, dass sie nur https nutzen sollen. – etwa Strict-Transport-Security: max-age=31536000
 
-🔴 Eingebundene Dateien       7
+🔴 Eingebundene Dateien        7
   ├─ 🟡 script https://www.googletagmanager.com/gtag/js?… – von einem fremden Server, ohne integrity
   ├─ 🟡 script https://app.usercentrics.eu/browser-ui/latest/loader.js – von einem fremden Server, ohne integrity
   ├─ 🔴 script http://shop.example/alt.js – über http auf einer https-Seite
@@ -104,11 +104,11 @@ Was du tun kannst
        der Anbieter laufend ändert, etwa einem Tag Manager, geht das nicht; dann
        hilft nur, sie selbst auszuliefern.
 
-🔴 Formulare                  2
+🔴 Formulare                   2
   ├─ 🔴 POST http://shop.example/newsletter – sendet unverschlüsselt über http
   └─ 🟡 POST https://formspree.io/f/abc – sendet an einen fremden Server
 
-🟡 Browser-Zugriffe           2
+🟡 Browser-Zugriffe            2
   ├─ 🟡 https://shop.example/tracked.html – fragt nach dem Standort, eigen
   ├─ 🟡 https://shop.example/tracked.html – fragt, ob es Benachrichtigungen schicken darf, eigen
   └─ 🟢 https://shop.example/tracked.html – registriert einen Service Worker, eigen
@@ -118,14 +118,17 @@ Was du tun kannst
      → Ein Service Worker bleibt im Browser und kann auch nach dem Besuch
        laufen, etwa für Push-Nachrichten oder damit die Seite offline geht.
 
-🟡 Sicherheits-Header         5 von 5 fehlen
+🟡 Sicherheits-Header          5 von 5 fehlen
   ├─ 🟡 Content-Security-Policy fehlt – erst als Content-Security-Policy-Report-Only ausprobieren
   ├─ 🟡 X-Frame-Options fehlt – etwa SAMEORIGIN, oder frame-ancestors in der CSP
   ├─ 🟡 X-Content-Type-Options fehlt – Wert: nosniff
   ├─ 🟡 Referrer-Policy fehlt – etwa strict-origin-when-cross-origin
   └─ 🟡 Permissions-Policy fehlt – etwa camera=(), microphone=(), geolocation=()
+     → Sicherheits-Header sind Einstellungen am Webserver. Sie sagen dem
+       Browser, was auf der Seite erlaubt ist. Einrichten kann sie, wer die
+       Website technisch betreut.
 
-🟡 Verratene Details          3 Angaben mit Versionsnummer
+🟡 Verratene Details           3 Angaben mit Versionsnummer
   ├─ 🟡 Header server: Apache/2.4.41 (Ubuntu)
   ├─ 🟡 Header x-powered-by: PHP/8.1.2
   └─ 🟡 <meta name="generator">: WordPress 6.2
@@ -133,20 +136,21 @@ Was du tun kannst
      → Versionsnummern lassen sich meist abschalten, etwa mit expose_php = Off
        in PHP oder server_tokens off in nginx.
 
-🟡 Suchmaschinen              sollen die Seite nicht aufnehmen (noindex)
+🟡 Suchmaschinen               sollen die Seite nicht aufnehmen (noindex)
   └─ 🟡 <meta name="robots">: noindex, nofollow
      → Mit noindex nehmen Suchmaschinen die Seite nicht auf. Gewollt auf einer
        Staging-Seite, auf einer öffentlichen meist ein Überbleibsel aus der Zeit
        vor dem Livegang.
 
-🟡 Mobil                      1 Hinweis
+🟡 Mobil                       1 Hinweis
   └─ 🟡 Die Seite ist 1608 Pixel breit, das Fenster 1280: Besucher müssen quer scrollen
      → Meist ragt ein Bild, eine Tabelle oder ein Element mit fester Breite über
        den Rand.
-     → Auf dem Handy prüft spurlos das mit --mobile; manche Seiten laden dort
-       auch andere Tracker und Cookie-Banner.
+     → Auf dem Handy prüft spurlos das mit der Option für Smartphones
+       (--mobile); manche Seiten laden dort auch andere Tracker und
+       Cookie-Banner.
 
-🟡 Barrierefreiheit           3 Grundlagen fehlen
+🟡 Barrierefreiheit            3 Grundlagen fehlen
   ├─ 🟡 1 Bild ohne alt-Text – https://shop.example/team.jpg
   ├─ 🟡 2 Formularfelder ohne Beschriftung – input mail, input mail
   └─ 🟡 Der Viewport verhindert das Vergrößern – width=device-width, initial-scale=1, user-scalable=no
@@ -161,11 +165,11 @@ Was du tun kannst
        barrierefrei ist, sagt das nicht; dafür braucht es Werkzeuge wie axe und
        Menschen, die sie mit Screenreader und Tastatur bedienen.
 
-🟢 Weitergegebene Daten       keine
+🟢 Weitergegebene Daten        keine
   → In den Anfragen an fremde Server steht keine E-Mail-Adresse, kein Wert aus
     der Adresse der Seite und keine ID aus dem Cookie eines anderen Servers.
 
-🟢 Datenschutzerklärung       nicht gelesen
+🟢 Dienste im Datenschutztext  nicht gelesen
   → Die Datenschutzerklärung ließ sich nicht als Text lesen: kein Link, nicht
     erreichbar, ein PDF oder eine Seite, die ihren Text erst per JavaScript
     lädt.

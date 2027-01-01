@@ -123,6 +123,9 @@ What you can do
   ├─ 🟡 X-Content-Type-Options missing – value: nosniff
   ├─ 🟡 Referrer-Policy missing – e.g. strict-origin-when-cross-origin
   └─ 🟡 Permissions-Policy missing – e.g. camera=(), microphone=(), geolocation=()
+     → Security headers are settings of the web server. They tell the browser
+       what is allowed on the page. Whoever runs the website technically can set
+       them up.
 
 🟡 Software details                 3 entries with a version number
   ├─ 🟡 Header server: Apache/2.4.41 (Ubuntu)
@@ -141,8 +144,8 @@ What you can do
   └─ 🟡 The page is 1608 pixels wide, the window 1280: visitors have to scroll sideways
      → Usually an image, a table or an element with a fixed width sticks out
        over the edge.
-     → For phones, spurlos checks this with --mobile; some sites also load other
-       trackers and cookie banners there.
+     → For phones, spurlos checks this with the option for smartphones
+       (--mobile); some sites also load other trackers and cookie banners there.
 
 🟡 Accessibility                    3 basics missing
   ├─ 🟡 1 image without alt text – https://shop.example/team.jpg
@@ -163,7 +166,7 @@ What you can do
   → No email address, no value from the address of the page and no ID from
     another server's cookie in the requests to third-party servers.
 
-🟢 Privacy policy text              not read
+🟢 Services in privacy policy       not read
   → The privacy policy could not be read as text: no link, not reachable, a PDF,
     or a page that only loads its text by JavaScript.
 
